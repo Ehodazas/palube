@@ -1,0 +1,29 @@
+---
+import { Image } from 'astro:assets';
+import Layout from '../Layout.astro';
+import img from '../assets/bandymas.png';
+const base = import.meta.env.BASE_URL;
+const broken = process.env.FIXTURE_BREAK === '1';
+---
+<Layout title="QA bandymas">
+  <h1>QA bandymas</h1>
+  <p><a id="inner" href={broken ? '/vidinis/' : `${base}vidinis/`}>Vidinis puslapis</a></p>
+  <Image src={img} alt="Pilkas bandymo stačiakampis" width={640} height={400} loading="eager" fetchpriority="high" />
+  <p><button id="inc">Pridėti</button> Kiekis: <output id="count">0</output>, dvigubas: <output id="double">0</output></p>
+  <p><label for="n">Skaičius</label> <input id="n" inputmode="numeric" aria-describedby="err" /> <span id="err" hidden>Įveskite teigiamą skaičių</span></p>
+  <button id="open">Atidaryti langą</button>
+  <dialog id="dlg" aria-label="Bandymo langas">
+    <p>Langas</p>
+    {broken ? <button id="close"></button> : <button id="close">Uždaryti</button>}
+  </dialog>
+</Layout>
+<script>
+  import { $count, $double } from '../store';
+  const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
+  $count.subscribe(v => { $('count').textContent = String(v); });
+  $double.subscribe(v => { $('double').textContent = String(v); });
+  $('inc').addEventListener('click', () => $count.set($count.get() + 1));
+  $('open').addEventListener('click', () => $<HTMLDialogElement>('dlg').showModal());
+  $('close').addEventListener('click', () => $<HTMLDialogElement>('dlg').close());
+  $<HTMLInputElement>('n').addEventListener('change', e => { const bad = !(Number((e.target as HTMLInputElement).value) > 0); $('err').hidden = !bad; $('n').setAttribute('aria-invalid', String(bad)); });
+</script>

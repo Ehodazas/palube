@@ -1,0 +1,43 @@
+{
+  "name": "sviestuvai",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "engines": {
+    "node": "^22.23.4 || ^24.0.0 || ^26.0.0"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro check && astro build",
+    "preview": "node scripts/serve.mjs dist 4322",
+    "check": "astro check",
+    "test:e2e": "playwright test",
+    "test:unit": "playwright test --project=unit",
+    "test:tools": "node --test \"tests/tools/*.test.mjs\"",
+    "gate": "node scripts/gate.mjs",
+    "gate:all": "node scripts/gate.mjs --all",
+    "gate:final": "node scripts/gate.mjs --final",
+    "qa:selftest": "node scripts/selftest.mjs",
+    "qa:shot": "node scripts/shot.mjs",
+    "qa:lh": "node scripts/lh.mjs",
+    "qa:seo": "node scripts/seo.mjs",
+    "qa:paths": "node scripts/paths.mjs",
+    "img": "node scripts/img.mjs",
+    "setup:firefox": "node scripts/install-firefox.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/georama": "5.3.1",
+    "@nanostores/persistent": "1.3.5",
+    "astro": "7.4.14",
+    "nanostores": "1.5.5"
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.12",
+    "@axe-core/playwright": "4.14.0",
+    "@playwright/test": "1.65.1",
+    "chrome-launcher": "1.2.3",
+    "lighthouse": "13.6.0",
+    "sharp": "0.35.5",
+    "typescript": "6.0.3"
+  }
+}

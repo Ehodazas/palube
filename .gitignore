@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.astro/
+.qa/
+.browsers/
+
+# Renderio įrankiai ir CC0 žaliavos (scripts/render/README.md)
+.tools/

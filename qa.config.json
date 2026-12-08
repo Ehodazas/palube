@@ -1,0 +1,84 @@
+{
+  "mode": "demo",
+  "basePath": "/palube/",
+  "devPort": 4321,
+  "pages": [
+    ""
+  ],
+  "requiredFeatures": [
+    "@smoke",
+    "@a11y"
+  ],
+  "featureStatus": {
+    "@navigation": "planned",
+    "@price": "planned",
+    "@variants": "planned",
+    "@stock": "planned",
+    "@configurator": "planned",
+    "@cart": "planned",
+    "@checkout": "planned",
+    "@withdrawal": "planned",
+    "@a11y-states": "planned"
+  },
+  "integrationFeatures": [],
+  "tests": [
+    "tests/*.spec.mjs",
+    "tests/shop/*.spec.mjs"
+  ],
+  "unitTests": [
+    "tests/unit/*.spec.ts"
+  ],
+  "preview": {
+    "build": "npm run build",
+    "dist": "dist",
+    "serve": "node scripts/serve.mjs dist 4322",
+    "url": "http://127.0.0.1:4322"
+  },
+  "lighthouseRuns": 3,
+  "lighthousePages": [
+    ""
+  ],
+  "lighthouseMin": {
+    "performance": 85,
+    "accessibility": 90,
+    "best-practices": 90,
+    "seo": 60
+  },
+  "sourceDirs": [
+    "src"
+  ],
+  "primaryCta": null,
+  "a11y": {
+    "tags": [
+      "wcag2a",
+      "wcag2aa",
+      "wcag21a",
+      "wcag21aa",
+      "wcag22aa"
+    ],
+    "disableRules": [],
+    "exclude": [],
+    "states": []
+  },
+  "seo": {
+    "lang": "lt",
+    "langOverrides": {},
+    "indexing": "noindex",
+    "localBusiness": false,
+    "siteUrl": null,
+    "products": null
+  },
+  "images": {
+    "src": "img-src",
+    "out": "public/img",
+    "widths": [
+      480,
+      800,
+      1200,
+      1600
+    ]
+  },
+  "testIgnore": [
+    "**/qa-fixture/**"
+  ]
+}

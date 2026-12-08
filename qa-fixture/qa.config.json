@@ -1,0 +1,107 @@
+{
+  "mode": "demo",
+  "basePath": "/sviestuvai/",
+  "devPort": 4331,
+  "pages": [
+    "",
+    "vidinis/"
+  ],
+  "requiredFeatures": [
+    "@smoke",
+    "@a11y",
+    "@a11y-states",
+    "@fixture-store"
+  ],
+  "featureStatus": {},
+  "integrationFeatures": [],
+  "tests": [
+    "tests/*.spec.mjs",
+    "qa-fixture/tests/*.spec.mjs"
+  ],
+  "unitTests": [
+    "qa-fixture/tests/*.spec.ts"
+  ],
+  "preview": {
+    "build": "npx astro build --root qa-fixture",
+    "dist": "qa-fixture/dist",
+    "serve": "node scripts/serve.mjs qa-fixture/dist 4332",
+    "url": "http://127.0.0.1:4332"
+  },
+  "lighthouseRuns": 3,
+  "lighthousePages": [
+    ""
+  ],
+  "lighthouseMin": {
+    "performance": 85,
+    "accessibility": 90,
+    "best-practices": 90,
+    "seo": 60
+  },
+  "sourceDirs": [
+    "qa-fixture/src"
+  ],
+  "primaryCta": null,
+  "a11y": {
+    "tags": [
+      "wcag2a",
+      "wcag2aa",
+      "wcag21a",
+      "wcag21aa",
+      "wcag22aa"
+    ],
+    "disableRules": [],
+    "exclude": [],
+    "states": [
+      {
+        "name": "dialog open",
+        "page": "",
+        "steps": [
+          {
+            "click": "#open"
+          }
+        ],
+        "expect": "dialog[open]"
+      },
+      {
+        "name": "field error",
+        "page": "",
+        "steps": [
+          {
+            "fill": "#n",
+            "value": "-1"
+          },
+          {
+            "press": "Tab"
+          }
+        ],
+        "expect": "#err"
+      }
+    ]
+  },
+  "seo": {
+    "lang": "lt",
+    "langOverrides": {},
+    "indexing": "noindex",
+    "localBusiness": false,
+    "siteUrl": null,
+    "products": {
+      "pages": [
+        "vidinis/"
+      ],
+      "priceSelector": "[data-testid=price]"
+    }
+  },
+  "images": {
+    "src": "img-src",
+    "out": "public/img",
+    "widths": [
+      480,
+      800,
+      1200,
+      1600
+    ]
+  },
+  "qaDir": ".qa/fixture",
+  "devCommand": "npx astro dev --root qa-fixture",
+  "testIgnore": []
+}

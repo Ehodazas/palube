@@ -1,0 +1,12 @@
+---
+import Layout from '../../Layout.astro';
+const broken = process.env.FIXTURE_BREAK === '1';
+const ld = { '@context': 'https://schema.org', '@type': 'Product', name: 'Bandymo objektas [DEMO]', description: 'Ne prekė', sku: 'QA-1', image: 'https://example.com/x.jpg',
+  offers: { '@type': 'Offer', price: broken ? '99.00' : '1250.50', priceCurrency: 'EUR', availability: 'https://schema.org/InStock', url: 'https://example.com/' } };
+---
+<Layout title="QA vidinis puslapis">
+  <script slot="head" type="application/ld+json" is:inline set:html={JSON.stringify(ld)} />
+  <h1>Vidinis puslapis</h1>
+  <p data-testid="price">1&nbsp;250,50&nbsp;€</p>
+  <p><a href="../">Atgal</a></p>
+</Layout>

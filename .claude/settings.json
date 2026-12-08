@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm run dev)",
+      "Bash(npm run gate)",
+      "Bash(npm run gate:final)",
+      "Bash(npm run qa:shot -- *)",
+      "Bash(npm run qa:lh -- *)",
+      "Bash(npx playwright test)",
+      "Bash(npx playwright test *)"
+    ]
+  }
+}
